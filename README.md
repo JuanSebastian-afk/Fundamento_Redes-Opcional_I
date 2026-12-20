@@ -5,7 +5,7 @@
 - `lab.sh` permite construir la imagen, desplegar, comprobar, corregir y destruir cada laboratorio.
 - `Dockerfile` y `lab-udhcpc` forman una imagen local de Alpine Linux que incluye las herramientas de red utilizadas. No se necesitan imágenes Cisco ni licencias de IOS.
 
-## Ejecutar en Arch Linux
+## Ejecutar en Linux
 
 Requisitos: Docker, Containerlab, conexión a Internet para construir la imagen la primera vez y permisos de administrador para crear interfaces de red virtuales.
 
