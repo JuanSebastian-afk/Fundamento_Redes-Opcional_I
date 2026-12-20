@@ -1,0 +1,66 @@
+# ICMP y HTTPS disponibles; HTTP (TCP/80) inicialmente apagado.
+# Estado corregido, equivalente al resultado de lab.sh 05 fix.
+name: p05
+topology:
+  defaults:
+    kind: linux
+    image: fundamentos-redes:1
+    cmd: tail -f /dev/null
+  nodes:
+    cliente:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.60.10/24 dev eth1
+      - ip route add default via 192.168.60.1 dev eth1
+    sw1:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - sysctl -w net.ipv4.ip_forward=0
+      - ip link add br0 type bridge
+      - ip link set br0 up
+      - ip link set eth1 master br0
+      - ip link set eth1 up
+      - ip link set eth2 master br0
+      - ip link set eth2 up
+    r:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip addr add 192.168.60.1/24 dev eth1
+      - ip link set eth1 up
+      - ip addr add 192.168.70.1/24 dev eth2
+      - ip link set eth2 up
+      - sysctl -w net.ipv4.ip_forward=1
+    sw2:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - sysctl -w net.ipv4.ip_forward=0
+      - ip link add br0 type bridge
+      - ip link set br0 up
+      - ip link set eth1 master br0
+      - ip link set eth1 up
+      - ip link set eth2 master br0
+      - ip link set eth2 up
+    servidor:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.70.20/24 dev eth1
+      - ip route add default via 192.168.70.1 dev eth1
+      - sh -c 'openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/lab.key -out /tmp/lab.crt -subj /CN=lab.local -days 365 >/tmp/cert.log 2>&1
+        && (nohup openssl s_server -accept 192.168.70.20:443 -cert /tmp/lab.crt -key /tmp/lab.key -www </dev/null >/tmp/https.log 2>&1 &)'
+      - sh -c 'mkdir -p /tmp/web; printf HTTP-operativo-Fundamentos-de-Redes >/tmp/web/index.html; nohup python3 -m http.server 80 --bind 192.168.70.20
+        --directory /tmp/web </dev/null >/tmp/http.log 2>&1 & echo $! >/tmp/http.pid'
+  links:
+  - endpoints:
+    - cliente:eth1
+    - sw1:eth1
+  - endpoints:
+    - sw1:eth2
+    - r:eth1
+  - endpoints:
+    - r:eth2
+    - sw2:eth1
+  - endpoints:
+    - sw2:eth2
+    - servidor:eth1

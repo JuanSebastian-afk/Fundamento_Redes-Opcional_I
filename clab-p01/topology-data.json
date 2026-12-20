@@ -1,0 +1,198 @@
+{
+  "name": "p01",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-fac974d96663",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "pc1": {
+      "index": "0",
+      "shortname": "pc1",
+      "longname": "clab-p01-pc1",
+      "fqdn": "pc1.p01.io",
+      "group": "",
+      "labdir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/pc1",
+      "kind": "linux",
+      "image": "fundamentos-redes:1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fac974d96663",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/pc1",
+        "clab-node-longname": "clab-p01-pc1",
+        "clab-node-name": "pc1",
+        "clab-node-type": "",
+        "clab-owner": "userArch",
+        "clab-topo-file": "/home/userArch/repos/FR/cuestionario-redes/p01_mascaras.clab.yml",
+        "containerlab": "p01"
+      },
+      "port-bindings": [
+      ]
+    },
+    "pc2": {
+      "index": "1",
+      "shortname": "pc2",
+      "longname": "clab-p01-pc2",
+      "fqdn": "pc2.p01.io",
+      "group": "",
+      "labdir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/pc2",
+      "kind": "linux",
+      "image": "fundamentos-redes:1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fac974d96663",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/pc2",
+        "clab-node-longname": "clab-p01-pc2",
+        "clab-node-name": "pc2",
+        "clab-node-type": "",
+        "clab-owner": "userArch",
+        "clab-topo-file": "/home/userArch/repos/FR/cuestionario-redes/p01_mascaras.clab.yml",
+        "containerlab": "p01"
+      },
+      "port-bindings": [
+      ]
+    },
+    "pc3": {
+      "index": "2",
+      "shortname": "pc3",
+      "longname": "clab-p01-pc3",
+      "fqdn": "pc3.p01.io",
+      "group": "",
+      "labdir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/pc3",
+      "kind": "linux",
+      "image": "fundamentos-redes:1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fac974d96663",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/pc3",
+        "clab-node-longname": "clab-p01-pc3",
+        "clab-node-name": "pc3",
+        "clab-node-type": "",
+        "clab-owner": "userArch",
+        "clab-topo-file": "/home/userArch/repos/FR/cuestionario-redes/p01_mascaras.clab.yml",
+        "containerlab": "p01"
+      },
+      "port-bindings": [
+      ]
+    },
+    "sw": {
+      "index": "3",
+      "shortname": "sw",
+      "longname": "clab-p01-sw",
+      "fqdn": "sw.p01.io",
+      "group": "",
+      "labdir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/sw",
+      "kind": "linux",
+      "image": "fundamentos-redes:1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fac974d96663",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/userArch/repos/FR/cuestionario-redes/clab-p01/sw",
+        "clab-node-longname": "clab-p01-sw",
+        "clab-node-name": "sw",
+        "clab-node-type": "",
+        "clab-owner": "userArch",
+        "clab-topo-file": "/home/userArch/repos/FR/cuestionario-redes/p01_mascaras.clab.yml",
+        "containerlab": "p01"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:86:e7:57",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:b8:9d:15",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:09:c8:a3",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:4b:08:aa",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:db:23:40",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:b8:aa:f0",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

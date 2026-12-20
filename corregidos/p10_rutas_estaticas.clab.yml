@@ -1,0 +1,75 @@
+# Pregunta 10: dos sucursales, contexto de la pregunta 6; faltan rutas remotas.
+# Estado corregido, equivalente al resultado de lab.sh 10 fix.
+name: p10
+topology:
+  defaults:
+    kind: linux
+    image: fundamentos-redes:1
+    cmd: tail -f /dev/null
+  nodes:
+    pca:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.1.10/24 dev eth1
+      - ip route add default via 192.168.1.1 dev eth1
+    swa:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - sysctl -w net.ipv4.ip_forward=0
+      - ip link add br0 type bridge
+      - ip link set br0 up
+      - ip link set eth1 master br0
+      - ip link set eth1 up
+      - ip link set eth2 master br0
+      - ip link set eth2 up
+    ra:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip addr add 192.168.1.1/24 dev eth1
+      - ip link set eth1 up
+      - ip addr add 10.0.0.1/30 dev eth2
+      - ip link set eth2 up
+      - sysctl -w net.ipv4.ip_forward=1
+      - ip route add 192.168.2.0/24 via 10.0.0.2 dev eth2
+    rb:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip addr add 192.168.2.1/24 dev eth1
+      - ip link set eth1 up
+      - ip addr add 10.0.0.2/30 dev eth2
+      - ip link set eth2 up
+      - sysctl -w net.ipv4.ip_forward=1
+      - ip route add 192.168.1.0/24 via 10.0.0.1 dev eth2
+    swb:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - sysctl -w net.ipv4.ip_forward=0
+      - ip link add br0 type bridge
+      - ip link set br0 up
+      - ip link set eth1 master br0
+      - ip link set eth1 up
+      - ip link set eth2 master br0
+      - ip link set eth2 up
+    pcb:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.2.10/24 dev eth1
+      - ip route add default via 192.168.2.1 dev eth1
+  links:
+  - endpoints:
+    - pca:eth1
+    - swa:eth1
+  - endpoints:
+    - swa:eth2
+    - ra:eth1
+  - endpoints:
+    - ra:eth2
+    - rb:eth2
+  - endpoints:
+    - rb:eth1
+    - swb:eth2
+  - endpoints:
+    - swb:eth1
+    - pcb:eth1

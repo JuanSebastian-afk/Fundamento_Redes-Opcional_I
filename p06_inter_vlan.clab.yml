@@ -1,0 +1,83 @@
+# Pregunta 6: enrutamiento inter-VLAN. Integra el contexto de VLAN de la pregunta 10.
+# Estado inicial (con el fallo descrito). Corrección: lab.sh 06 fix
+name: p06
+topology:
+  defaults:
+    kind: linux
+    image: fundamentos-redes:1
+    cmd: tail -f /dev/null
+  nodes:
+    admin1:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.10.11/24 dev eth1
+      - ip route add default via 192.168.10.1 dev eth1
+    admin2:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.10.12/24 dev eth1
+      - ip route add default via 192.168.10.1 dev eth1
+    lab1:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.20.11/24 dev eth1
+      - ip route add default via 192.168.20.1 dev eth1
+    lab2:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.20.12/24 dev eth1
+      - ip route add default via 192.168.20.1 dev eth1
+    sw:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - sysctl -w net.ipv4.ip_forward=0
+      - ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+      - ip link set br0 up
+      - ip link set eth1 master br0
+      - ip link set eth1 up
+      - bridge vlan add dev eth1 vid 10 pvid untagged
+      - ip link set eth2 master br0
+      - ip link set eth2 up
+      - bridge vlan add dev eth2 vid 10 pvid untagged
+      - ip link set eth3 master br0
+      - ip link set eth3 up
+      - bridge vlan add dev eth3 vid 20 pvid untagged
+      - ip link set eth4 master br0
+      - ip link set eth4 up
+      - bridge vlan add dev eth4 vid 10 pvid untagged
+      - ip link set eth5 master br0
+      - ip link set eth5 up
+      - bridge vlan add dev eth5 vid 10
+      - bridge vlan add dev eth5 vid 20
+    r:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip link add link eth1 name eth1.10 type vlan id 10
+      - ip addr add 192.168.10.1/24 dev eth1.10
+      - ip link set eth1.10 up
+      - ip link set eth1 up
+      - ip link add link eth1 name eth1.20 type vlan id 20
+      - ip addr add 192.168.20.1/24 dev eth1.20
+      - ip link set eth1.20 up
+      - sysctl -w net.ipv4.ip_forward=0
+  links:
+  - endpoints:
+    - admin1:eth1
+    - sw:eth1
+  - endpoints:
+    - admin2:eth1
+    - sw:eth2
+  - endpoints:
+    - lab1:eth1
+    - sw:eth3
+  - endpoints:
+    - lab2:eth1
+    - sw:eth4
+  - endpoints:
+    - r:eth1
+    - sw:eth5

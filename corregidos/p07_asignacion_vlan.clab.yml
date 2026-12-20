@@ -1,0 +1,38 @@
+# PC2 está en VLAN 10; debe pertenecer a VLAN 20.
+# Estado corregido, equivalente al resultado de lab.sh 07 fix.
+name: p07
+topology:
+  defaults:
+    kind: linux
+    image: fundamentos-redes:1
+    cmd: tail -f /dev/null
+  nodes:
+    pc1:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.10.10/24 dev eth1
+    pc2:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - ip link set eth1 up
+      - ip addr add 192.168.10.20/24 dev eth1
+    sw:
+      exec:
+      - sh -c 'ip -4 route del default 2>/dev/null || true'
+      - sysctl -w net.ipv4.ip_forward=0
+      - ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+      - ip link set br0 up
+      - ip link set eth1 master br0
+      - ip link set eth1 up
+      - bridge vlan add dev eth1 vid 10 pvid untagged
+      - ip link set eth2 master br0
+      - ip link set eth2 up
+      - bridge vlan add dev eth2 vid 20 pvid untagged
+  links:
+  - endpoints:
+    - pc1:eth1
+    - sw:eth1
+  - endpoints:
+    - pc2:eth1
+    - sw:eth2

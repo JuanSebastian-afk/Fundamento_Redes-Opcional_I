@@ -1,0 +1,43 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "pc1",
+      "position": {
+        "x": 360,
+        "y": 360
+      }
+    },
+    {
+      "id": "pc2",
+      "position": {
+        "x": 440,
+        "y": 200
+      }
+    },
+    {
+      "id": "pc3",
+      "position": {
+        "x": 460,
+        "y": 480
+      }
+    },
+    {
+      "id": "sw",
+      "position": {
+        "x": 520,
+        "y": 340
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}
